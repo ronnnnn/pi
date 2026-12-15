@@ -38,7 +38,7 @@ skill は `/skill:<name>` コマンドで明示的に起動するか、タスク
 
 ```shell
 /skill:commit          # 変更をコミット
-/skill:pr-create       # Draft PR を作成
+/skill:pr-create       # 推奨メッセージで自動コミットし、Ready for review の PR を作成
 /skill:pr-review       # PR をレビュー
 /skill:agents-md-init  # AGENTS.md を新規作成
 /skill:plan            # 行動計画を作成

@@ -10,7 +10,7 @@ description: 現在のブランチから ready for review の Pull Request を�
 ## 重要な原則
 
 1. **全工程ユーザー確認なし** - コミット、PR タイトル・description、ラベルの全てを自動生成し、確認をスキップして実行する
-2. **PR は ready for review として作成する** - `pr-create` の Draft 作成と異なり、`--draft` を付けずに作成する。既に Draft の PR が存在する場合は `gh pr ready` で ready 化する
+2. `pr-create` と同じく、PR は Ready for review で作成する。既存の Draft PR があれば `gh pr ready` でレビュー可能にする
 3. **PR タイトル・description の言語は対象リポジトリに従う** - 既存の PR やコミット履歴を確認し、リポジトリで使用されている言語 (日本語/英語等) に合わせる
 4. **日本語で記述する場合は japanese-text-style スキルに従う** - `../japanese-text-style/SKILL.md` を read して、スペース、句読点、括弧のルールを適用する
 5. **PR タイトルは Conventional Commits に準拠する** - コミットが 1 つの場合はそのメッセージをそのまま使用し、2 つ以上の場合は commit-proposer subagent で生成する

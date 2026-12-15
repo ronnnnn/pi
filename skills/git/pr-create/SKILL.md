@@ -1,17 +1,17 @@
 ---
 name: pr-create
-description: 現在のブランチから Draft Pull Request を作成する。テンプレート準拠、ラベル自動選択を行う。Use when PR の作成、プルリクエストの作成を求められた際に使用する。
+description: 現在のブランチから Ready for review の PR を作成します。テンプレートに従い、ラベルを自動で選びます。Use when PR の作成、プルリクエストの作成を求められた際に使用する。
 ---
 
 # PR 作成ワークフロー
 
-現在のブランチから Draft Pull Request を作成する。引数で `--base <branch>` が指定された場合はそれをベースブランチとして使用する。
+未コミットの変更があれば、推奨度が最も高いメッセージを使い、確認なしでコミットします。現在のブランチから Ready for review の PR を作成します。`--base <branch>` でベースブランチを指定できます。
 
 ## 重要な原則
 
 1. **PR タイトル・description の言語は対象リポジトリに従う** - 既存の PR やコミット履歴を確認し、リポジトリで使用されている言語 (日本語/英語等) に合わせる
 2. **日本語で PR タイトル・description を書く場合は japanese-text-style スキルに従う** - `../japanese-text-style/SKILL.md` を read して、スペース、句読点、括弧のルールを適用する
-3. **PR は常に Draft として作成する**
+3. PR は Ready for review で作成する。作成後の監視は行わない
 4. **PR タイトルは Conventional Commits に準拠する** - コミットが 1 つの場合はそのメッセージをそのまま使用し、2 つ以上の場合は commit-proposer subagent で生成する
 5. **PR テンプレートがある場合は必ず準拠する**
 6. **ラベルはリポジトリに存在するもののみ使用する**
@@ -22,11 +22,11 @@ description: 現在のブランチから Draft Pull Request を作成する。�
 
 ```
 todo({ action: "add", text: "事前確認: ブランチ状態、リモート差分を確認" })
-todo({ action: "add", text: "未コミット変更のコミット: unstaged/staged の変更がある場合のみ commit スキルを実行" })
+todo({ action: "add", text: "未コミット変更のコミット: 変更があれば推奨候補 1 で確認なしにコミット" })
 todo({ action: "add", text: "PR テンプレートの確認: PULL_REQUEST_TEMPLATE.md を探索・読み込み" })
 todo({ action: "add", text: "PR タイトルの生成: コミットが 1 つならそのメッセージを使用、2 つ以上なら commit-proposer subagent で生成" })
 todo({ action: "add", text: "ラベルの選択: リポジトリのラベル一覧から適切なものを選択" })
-todo({ action: "add", text: "Draft PR 作成: gh pr create --draft で PR を作成" })
+todo({ action: "add", text: "PR 作成: gh pr create で Ready for review の PR を作成" })
 todo({ action: "add", text: "完了報告: PR URL を報告し、ブラウザで開く" })
 ```
 
@@ -53,20 +53,18 @@ git log origin/<base>..HEAD --oneline
 **確認事項:**
 
 - 未コミットの変更があるか (次のステップで対応)
-- リモートにプッシュ済みであること
-- ベースブランチとの差分があること
+- ベースブランチとの差分があるか (未コミットの変更も含む)
 
-未プッシュの場合は `git push -u origin <branch>` を実行する。
+### 2. 未コミットの変更を自動でコミットしてプッシュ
 
-### 2. 未コミット変更のコミット
+変更がなければコミットは省き、プッシュの要否だけを確認します。変更がある場合は、承認を求める `commit` スキルを呼び出さず、次の手順でコミットします。
 
-`git status` の結果から unstaged または staged の変更がある場合のみ実行する。変更がない場合はこのステップをスキップする。
+1. `git status --short --untracked-files=all` で、ステージング済み、未ステージング、未追跡のファイルを確認します。機密情報を含む可能性がある場合は、該当するパスを報告して処理を中止します。
+2. `git add -A` で変更をステージングします。`git diff --cached` が空なら、コミットを省きます。
+3. subagent tool で `commit-proposer` を直接呼び出し、ステージング済みの差分からコミットメッセージの候補を推奨順に提案させます。
+4. 推奨度が最も高いメッセージ (候補 1) を採用し、ユーザーの確認を待たずに `git commit` を実行します。フックが失敗した場合は、フックを無効にせず、原因を修正して再試行します。解決できなければ処理を中止します。
 
-**変更がある場合:** commit スキル (`../commit/SKILL.md`) を read し、その手順に従って実行する。
-
-commit スキルがステージング、コミットメッセージ生成、ユーザー承認、コミット実行を行う。
-
-コミット完了後、未プッシュであれば `git push -u origin <branch>` を実行する。
+`git log origin/<base>..HEAD --oneline` が空なら、PR を作成せずに終了します。未プッシュのコミットがあれば `git push -u origin <branch>` を実行します。
 
 ### 3. PR テンプレートの確認
 
@@ -118,13 +116,12 @@ gh label list --json name,description
 
 存在しないラベルは使用しない。
 
-### 6. Draft PR 作成
+### 6. PR 作成
 
-Draft PR を作成する:
+Ready for review の PR を作成します。
 
 ```bash
 gh pr create \
-  --draft \
   --title "<タイトル>" \
   --body "<説明>" \
   --base <ベースブランチ> \
@@ -147,12 +144,12 @@ gh pr view --web
 **報告フォーマット:**
 
 ```
-## Draft PR 作成完了
+## PR 作成完了
 
 - **PR:** #<number>
 - **タイトル:** <タイトル>
 - **URL:** <url>
-- **状態:** Draft
+- **状態:** Ready for review
 
 ブラウザで PR を開きました。
 ```
@@ -161,7 +158,7 @@ gh pr view --web
 
 ### gh CLI が使用できない場合
 
-GitHub MCP server が構成されていれば `mcp` tool 経由でフォールバックする (PR 作成は draft: true を指定、ラベル一覧の取得も同様)。構成されていない場合はユーザーに gh CLI のセットアップを案内する。
+GitHub MCP server が構成されていれば `mcp` tool 経由でフォールバックする (PR 作成は `draft: false` を指定、ラベル一覧の取得も同様)。構成されていない場合はユーザーに gh CLI のセットアップを案内する。
 
 ### 認証エラー
 
