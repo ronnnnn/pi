@@ -16,22 +16,6 @@ description: 現在のブランチから Ready for review の PR を作成しま
 5. **PR テンプレートがある場合は必ず準拠する**
 6. **ラベルはリポジトリに存在するもののみ使用する**
 
-## 作業開始前の準備
-
-**必須:** 作業開始前に todo tool の `list` で残存タスクを確認し、存在する場合は `clear` で全て削除する。その後、`add` で以下のステップをタスクとして登録する:
-
-```
-todo({ action: "add", text: "事前確認: ブランチ状態、リモート差分を確認" })
-todo({ action: "add", text: "未コミット変更のコミット: 変更があれば推奨候補 1 で確認なしにコミット" })
-todo({ action: "add", text: "PR テンプレートの確認: PULL_REQUEST_TEMPLATE.md を探索・読み込み" })
-todo({ action: "add", text: "PR タイトルの生成: コミットが 1 つならそのメッセージを使用、2 つ以上なら commit-proposer subagent で生成" })
-todo({ action: "add", text: "ラベルの選択: リポジトリのラベル一覧から適切なものを選択" })
-todo({ action: "add", text: "PR 作成: gh pr create で Ready for review の PR を作成" })
-todo({ action: "add", text: "完了報告: PR URL を報告し、ブラウザで開く" })
-```
-
-各ステップの完了時に `toggle` (対象の id を指定) で完了済みに更新する。
-
 ## 実行手順
 
 ### 1. 事前確認

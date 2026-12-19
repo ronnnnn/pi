@@ -16,22 +16,6 @@ description: 全変更をステージングし、Conventional Commits 形式で�
 5. **pre-commit hook がある場合は、それに従う**
 6. **機密情報 (.env, credentials 等) がステージングされていないか確認**
 
-## 作業開始前の準備
-
-**必須:** 作業開始前に todo tool の `list` で残存タスクを確認し、存在する場合は `clear` で全て削除する。その後、`add` で以下のステップをタスクとして登録する:
-
-```
-todo({ action: "add", text: "変更状態の確認: git status で現在の変更状態を確認" })
-todo({ action: "add", text: "全変更のステージング: git add -A で全変更をステージング" })
-todo({ action: "add", text: "コミットメッセージ候補の生成: commit-proposer subagent で差分分析・commitlint 確認・メッセージ候補生成" })
-todo({ action: "add", text: "コミット前の承認確認: ユーザーにコミットメッセージの承認を求める" })
-todo({ action: "add", text: "コミットの実行: 承認されたメッセージでコミットを実行" })
-todo({ action: "add", text: "プッシュの判定: PR の有無を確認し、PR があれば自動プッシュ、なければスキップ" })
-todo({ action: "add", text: "完了報告: コミット結果を報告" })
-```
-
-各ステップの完了時に `toggle` (対象の id を指定) で完了済みに更新する。
-
 ## 実行手順
 
 ### 1. 変更状態の確認

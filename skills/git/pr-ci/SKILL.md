@@ -17,26 +17,6 @@ PR の CI が失敗した際に、原因を調査し修正を行う。引数で 
 6. **日本語でコミットメッセージを書く場合は japanese-text-style スキルに従う** - `../japanese-text-style/SKILL.md` を read して適用する
 7. **修正は CI を通すために必要な最小限に留める**
 
-## 作業開始前の準備
-
-**必須:** 作業開始前に todo tool の `list` で残存タスクを確認し、存在する場合は `clear` で全て削除する。その後、`add` で以下のステップをタスクとして登録する:
-
-```
-todo({ action: "add", text: "PR の特定: 引数または現在のブランチから PR を特定" })
-todo({ action: "add", text: "CI 失敗の調査: ci-analyzer subagent で失敗原因を分析" })
-todo({ action: "add", text: "分析結果の提示と修正方針の承認: ユーザーに分析結果を提示し修正方針の承認を得る" })
-todo({ action: "add", text: "コード修正の実行: 承認された修正方針に基づいてコードを修正" })
-todo({ action: "add", text: "修正の検証: 修正後にローカルで検証可能なコマンドを実行" })
-todo({ action: "add", text: "変更のステージング: 修正したファイルを git add でステージング" })
-todo({ action: "add", text: "コミットメッセージの生成: commit-proposer subagent でメッセージ候補を生成" })
-todo({ action: "add", text: "コミット前の承認確認: ユーザーにコミットの承認を求める" })
-todo({ action: "add", text: "コミットの実行: 承認されたメッセージでコミット" })
-todo({ action: "add", text: "プッシュの実行: git push でリモートに反映" })
-todo({ action: "add", text: "完了報告: 修正結果を報告" })
-```
-
-各ステップの完了時に `toggle` (対象の id を指定) で完了済みに更新する。
-
 ## 実行手順
 
 ### 1. PR の特定

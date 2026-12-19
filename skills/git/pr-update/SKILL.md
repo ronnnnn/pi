@@ -16,24 +16,6 @@ PR の description をコミット履歴に基づいて最新の状態に更新�
 5. **自動生成であることを示す記述は追加しない**
 6. **コミットメッセージをそのままコピーするのではなく、要約・整理する**
 
-## 作業開始前の準備
-
-**必須:** 作業開始前に todo tool の `list` で残存タスクを確認し、存在する場合は `clear` で全て削除する。その後、`add` で以下のステップをタスクとして登録する:
-
-```
-todo({ action: "add", text: "PR の特定: 引数または現在のブランチから PR を特定" })
-todo({ action: "add", text: "現在の description を取得: gh pr view で PR の詳細を取得" })
-todo({ action: "add", text: "コミット履歴の確認: PR に含まれる全コミットを取得" })
-todo({ action: "add", text: "変更内容の分析: 変更ファイルと統計を分析" })
-todo({ action: "add", text: "PR テンプレートの確認: PULL_REQUEST_TEMPLATE.md を探索" })
-todo({ action: "add", text: "新しいタイトルと description の作成: コミット履歴に基づいて作成" })
-todo({ action: "add", text: "更新内容の確認: ユーザーに更新内容の承認を求める" })
-todo({ action: "add", text: "PR の更新: gh pr edit でタイトルと description を更新" })
-todo({ action: "add", text: "完了報告: 更新結果を報告" })
-```
-
-各ステップの完了時に `toggle` (対象の id を指定) で完了済みに更新する。
-
 ## 実行手順
 
 ### 1. PR の特定

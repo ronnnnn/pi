@@ -39,7 +39,7 @@
 | `Read` / `Write` / `Edit` | `read` / `write` / `edit` |
 | `Glob` / `Grep` / `LS` | `find` / `grep` / `ls` |
 | `Task({ subagent_type: "plugin:name" })` | `subagent({ subagent_type: "name" })` (pi-subagents。namespace 接頭辞なし。background は `run_in_background: true` + `get_subagent_result` / `steer_subagent`) |
-| `TaskCreate` / `TaskUpdate` / `TaskList` | `todo` tool (actions: `list` / `add` / `toggle` / `clear`。vendored todo.ts) |
+| 進捗管理 | モデルによっては `todo` が使えないため、登録や全削除を手順に含めません |
 | `AskUserQuestion` | `question` (単一質問) / `questionnaire` (複数質問) tool (vendored extension) |
 | `WebFetch` | `bash` + `ax` (curl 互換 CLI。`ax <url> --md` 等) |
 | `WebSearch` | 直接の代替なし。deepwiki / context7 MCP (`mcp` tool 経由) と `ax` によるリリースページ等の直接取得に書き換える |

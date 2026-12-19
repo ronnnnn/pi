@@ -17,21 +17,6 @@ description: ローカルの変更 (staged/unstaged) をレビューし、指摘
 6. **自動修正はメインセッションのみが実行する** - reviewer subagent はファイル編集しない (並行編集の競合回避)
 7. **MCP の呼び出しはメインセッションが行う** - reviewer subagent は mcp tool を持たないため、Codex MCP へのレビュー依頼はメインセッションが mcp tool で実行する
 
-## 作業開始前の準備
-
-**必須:** 作業開始前に `todo({ action: "list" })` で残存タスクを確認し、存在する場合は `todo({ action: "clear" })` で全て削除する。その後、todo tool で以下のステップをタスクとして登録する:
-
-```
-todo({ action: "add", text: "ローカル差分の取得 (git diff HEAD で全変更を取得)" })
-todo({ action: "add", text: "アプローチ判定 (変更量・内容に基づいて reviewer 構成を選択)" })
-todo({ action: "add", text: "並列レビューの実行" })
-todo({ action: "add", text: "自動修正の実行 (修正が必要な指摘を自動修正)" })
-todo({ action: "add", text: "再レビュー (修正後に再度レビュー、最大 3 回)" })
-todo({ action: "add", text: "完了報告 (修正サマリと残課題を報告)" })
-```
-
-各ステップの完了時に `todo({ action: "toggle", id: <id> })` で完了にする。
-
 ## 実行手順
 
 ### 1. ローカル差分の取得

@@ -17,23 +17,6 @@ PR の変更を複数の視点で並列レビューし、指摘箇所に PR コ�
 6. **コメントの言語は対象リポジトリに従う** - 既存の PR やコメント履歴を確認
 7. **日本語でコメントを書く場合は japanese-text-style スキルに従う** - `../japanese-text-style/SKILL.md` を read して適用する
 
-## 作業開始前の準備
-
-**必須:** 作業開始前に todo tool の `list` で残存タスクを確認し、存在する場合は `clear` で全て削除する。その後、`add` で以下のステップをタスクとして登録する:
-
-```
-todo({ action: "add", text: "PR の特定: 引数または現在のブランチから PR を特定" })
-todo({ action: "add", text: "PR 差分の取得: gh pr diff で差分を取得" })
-todo({ action: "add", text: "アプローチ判定: 変更量・内容に基づいて単独レビュー / 並列 subagent レビューを選択" })
-todo({ action: "add", text: "並列レビューの実行: 選択したアプローチで並列レビュー" })
-todo({ action: "add", text: "コメント案の作成: インラインコメントと一般コメントを作成" })
-todo({ action: "add", text: "ユーザー承認の取得: コメント案の承認を求める" })
-todo({ action: "add", text: "コメントの投稿: GitHub API でコメントを投稿" })
-todo({ action: "add", text: "完了報告: レビュー結果を報告" })
-```
-
-各ステップの完了時に `toggle` (対象の id を指定) で完了済みに更新する。
-
 ## 実行手順
 
 ### 1. PR の特定

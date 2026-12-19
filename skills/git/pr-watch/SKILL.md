@@ -71,19 +71,6 @@ PR のレビューコメントと CI 失敗を監視し、検出次第自動で�
 - `CONFLICT_RESOLVES`: コンフリクト解消回数
 - `RE_REQUESTED_REVIEWERS`: レビュー再リクエスト済みユーザーのリスト
 
-## 作業開始前の準備
-
-**必須:** 作業開始前に todo tool の `list` で残存タスクを確認し、存在する場合は `clear` で全て削除する。その後、`add` で以下のタスクを登録する:
-
-```
-todo({ action: "add", text: "PR の特定: 引数または現在のブランチから PR を特定" })
-todo({ action: "add", text: "監視のセットアップ: 監視スクリプトを bash の run_in_background + notify_on で起動" })
-todo({ action: "add", text: "監視・イベント対応: push されたイベントのレビュー/CI 失敗/コンフリクトに対応" })
-todo({ action: "add", text: "監視終了・完了報告: 監視結果を集計して報告" })
-```
-
-各ステップの完了時に `toggle` (対象の id を指定) で完了済みに更新する。
-
 ## 実行手順
 
 ### 1. PR の特定
