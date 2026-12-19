@@ -14,18 +14,6 @@ description: 複数の独立したタスクを background subagent で並列実�
 3. **結果を集約して報告** - 全タスクの完了後にサマリを提示
 4. **失敗したタスクは明示的に報告** - 成功・失敗を区別して報告
 
-## 作業開始前の準備
-
-**必須:** 作業開始前に `todo({ action: "list" })` で残存タスクを確認し、存在する場合は `todo({ action: "clear" })` で全て削除する。その後、todo tool で以下のステップをタスクとして登録する:
-
-```
-todo({ action: "add", text: "タスクの分析と分割 (引数からタスクを抽出・分類)" })
-todo({ action: "add", text: "タスクの並列実行 (background subagent で並列実行)" })
-todo({ action: "add", text: "結果の集約と報告 (全タスクの結果をまとめて報告)" })
-```
-
-各ステップの完了時に `todo({ action: "toggle", id: <id> })` で完了にする。
-
 ## 実行手順
 
 ### 1. タスクの分析と分割

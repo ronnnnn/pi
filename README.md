@@ -1,6 +1,6 @@
 # pi
 
-[pi](https://pi.dev) (coding agent) 向けの skill / agent 集です。[ronnnnn/cc](https://github.com/ronnnnn/cc) (Claude Code plugin marketplace) をベースに、pi のツール群 (pi-subagents、background bash、question / questionnaire / todo extension 等) へ移植しています。
+[pi](https://pi.dev) (coding agent) 向けの skill / agent 集です。[ronnnnn/cc](https://github.com/ronnnnn/cc) の skill と agent を pi 向けに移植しています。
 
 ## 構成
 
@@ -56,7 +56,7 @@ skill / agent の一部は以下の pi package / extension を前提としてい
 - [@gotgenes/pi-subagents](https://www.npmjs.com/package/@gotgenes/pi-subagents) — `subagent` / `get_subagent_result` / `steer_subagent` tool
   - 21.0.0 以降を前提とします。agent 定義の `model` は既定値として書いており、`subagent` tool の `model` パラメーターで上書きできます
 - background bash extension — `bash` の `run_in_background` / `notify_on` パラメーターと `bash_output` / `kill_shell` tool
-- todo / question / questionnaire extension — タスク管理とユーザーへの選択式質問
+- question / questionnaire extension: ユーザーへの選択式質問
 - [ax](https://github.com/yusukebe/ax) — Web ページ・API 取得 (curl 代替)
 
 ## 開発

@@ -29,17 +29,6 @@ description: 技術・ツール・フレームワーク・ライブラリの使�
 - Google Cloud に関する内容は google-developer-knowledge MCP (`mcp` tool 経由) が最優先
 - pi (coding agent) に関する内容は pi 同梱ドキュメント (mise 管理の pi 本体の `docs/`・README) を read するのが最優先
 
-## 作業開始前の準備
-
-**必須:** 作業開始前に todo tool の `list` で残存 todo を確認し、存在する場合は全て `clear` で削除する。その後、`add` で以下のステップを todo 登録する:
-
-- 調査対象の分類: リクエストをカテゴリに分類し、使用するソースを決定
-- subagent の起動: subagent tool で調査用 subagent を起動
-- ソースからの情報取得: 優先順位に基づいてソースから情報を取得
-- 結果の構造化: 調査結果を構造化してまとめる
-
-各ステップの完了時に `toggle` で完了状態へ更新する。
-
 ## 調査手順
 
 ### 1. 調査対象の分類

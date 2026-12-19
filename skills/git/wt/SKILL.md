@@ -32,21 +32,6 @@ hoge/
 └── main/
 ```
 
-## 作業開始前の準備
-
-**必須:** 作業開始前に todo tool の `list` で残存タスクを確認し、存在する場合は `clear` で全て削除する。その後、`add` で以下のステップをタスクとして登録する:
-
-```
-todo({ action: "add", text: "対象ディレクトリの検証: Git リポジトリであること、未変換であることを確認" })
-todo({ action: "add", text: "現在のブランチ名を取得: branch --show-current でブランチ名を取得" })
-todo({ action: "add", text: "未コミットの変更を確認: 変更がある場合はユーザーに警告" })
-todo({ action: "add", text: "worktree 構成への変換: bare.git 作成、ファイル退避、worktree 追加、ファイル復元を一括実行" })
-todo({ action: "add", text: "結果の確認: worktree list とディレクトリ構成を確認" })
-todo({ action: "add", text: "完了報告: 変換結果を報告" })
-```
-
-各ステップの完了時に `toggle` (対象の id を指定) で完了済みに更新する。
-
 ## 実行手順
 
 ### 1. 対象ディレクトリの検証

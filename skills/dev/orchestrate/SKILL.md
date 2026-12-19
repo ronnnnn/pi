@@ -14,20 +14,6 @@ description: 大きいモデル (メインセッション) が計画・判断・
 3. **worker からは蒸留された結果のみを受け取る** - 生データが返ってきた場合も orchestrator は要点のみを利用する
 4. **判断と統合は orchestrator が行う** - worker の報告を突き合わせ、矛盾の検出、失敗の再割り当て、最終統合はメインセッションの責務
 
-## 作業開始前の準備
-
-**必須:** 作業開始前に `todo({ action: "list" })` で残存タスクを確認し、存在する場合は `todo({ action: "clear" })` で全て削除する。その後、todo tool で以下のステップをタスクとして登録する:
-
-```
-todo({ action: "add", text: "ゴール分析と偵察 (ゴールの把握と軽量な現状調査)" })
-todo({ action: "add", text: "サブタスク分解と計画 (独立したサブタスクへの分解と依存関係の整理)" })
-todo({ action: "add", text: "worker へのファンアウト (worker を background で並列起動)" })
-todo({ action: "add", text: "監視と再割り当て (失敗タスクの分析と再投入)" })
-todo({ action: "add", text: "統合と報告 (worker の報告を統合して最終報告)" })
-```
-
-各ステップの完了時に `todo({ action: "toggle", id: <id> })` で完了にする。
-
 ## 実行手順
 
 ### 1. ゴール分析と偵察

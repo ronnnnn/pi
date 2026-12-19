@@ -19,23 +19,6 @@ description: 現在のブランチから ready for review の Pull Request を�
 8. **ラベルはリポジトリに存在するもののみ使用する**
 9. **open 後は pr-watch スキルに監視を委譲する** - 監視ロジックは `../pr-watch/SKILL.md` を read して従うことで再利用し、本スキル内に重複定義しない
 
-## 作業開始前の準備
-
-**必須:** 作業開始前に todo tool の `list` で残存タスクを確認し、存在する場合は `clear` で全て削除する。その後、`add` で以下のステップをタスクとして登録する:
-
-```
-todo({ action: "add", text: "事前確認: ブランチ状態、リモート差分、対象リポジトリの言語を確認" })
-todo({ action: "add", text: "未コミット変更の自動コミット: 変更がある場合のみ commit-proposer で生成して確認なしでコミット" })
-todo({ action: "add", text: "リモートへのプッシュ: 未プッシュコミットがある場合のみ git push を実行" })
-todo({ action: "add", text: "PR テンプレートの確認: PULL_REQUEST_TEMPLATE.md を探索・読み込み" })
-todo({ action: "add", text: "PR タイトル・description の生成: コミットが 1 つならそのメッセージを使用、2 つ以上なら commit-proposer subagent で生成" })
-todo({ action: "add", text: "ラベルの選択: リポジトリのラベル一覧から適切なものを選択" })
-todo({ action: "add", text: "ready for review PR の作成: gh pr create で Draft を付けずに PR を作成 (既存 Draft があれば ready 化)" })
-todo({ action: "add", text: "pr-watch への引き継ぎ: pr-watch の SKILL.md を read して PR 番号を対象に監視を開始" })
-```
-
-各ステップの完了時に `toggle` (対象の id を指定) で完了済みに更新する。
-
 ## 実行手順
 
 ### 1. 事前確認

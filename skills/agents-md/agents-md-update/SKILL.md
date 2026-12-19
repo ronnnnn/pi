@@ -14,22 +14,6 @@ description: 既存の AGENTS.md を精査・最適化する。冗長コンテ�
 3. **肥大化を防止** - 目標 500-1,500 words、最大 3,000 words
 4. **ユーザー承認を得てから適用**
 
-## 作業開始前の準備
-
-**必須:** 作業開始前に `todo({ action: "list" })` で残存タスクを確認し、存在する場合は `todo({ action: "clear" })` で全て削除する。その後、`todo` tool で以下のステップをタスクとして登録する:
-
-```
-todo({ action: "add", text: "AGENTS.md の読み込み (ファイルを読み込み、文字数を計測)" })
-todo({ action: "add", text: "必須セクションの確認 (日本語スタイリング、コード参照、技術調査優先順位を確認)" })
-todo({ action: "add", text: "冗長性の検出 (agent が既知の一般的な内容を特定)" })
-todo({ action: "add", text: "最適化提案の作成 (削除・統合・追加の提案を作成)" })
-todo({ action: "add", text: "ユーザー承認 (変更内容の承認を求める)" })
-todo({ action: "add", text: "変更の適用 (承認後に変更を適用)" })
-todo({ action: "add", text: "完了報告 (更新結果を報告)" })
-```
-
-各ステップの完了時に `todo({ action: "toggle", id: <id> })` で完了済みに更新する。
-
 ## 実行手順
 
 ### 1. 対象ファイルの決定

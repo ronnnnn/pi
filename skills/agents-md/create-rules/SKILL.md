@@ -7,22 +7,6 @@ description: プロジェクト固有のベストプラクティスや規約を�
 
 プロジェクトのコード変更やコードベースを分析し、プロジェクト固有のベストプラクティスや規約を `.claude/rules/` ファイルとして抽出・保存する (pi では claude-rules extension がこれらのルールを自動で読み込む)。
 
-## 作業開始前の準備
-
-**必須:** 作業開始前に `todo({ action: "list" })` で残存タスクを確認し、存在する場合は `todo({ action: "clear" })` で全て削除する。その後、`todo` tool で以下のステップをタスクとして登録する:
-
-```
-todo({ action: "add", text: "分析対象の特定 (PR URL、staged/unstaged diff、または question でスコープを決定)" })
-todo({ action: "add", text: "既存ルールの確認 (.claude/rules/ の既存ファイルを把握)" })
-todo({ action: "add", text: "コード分析と規約抽出 (プロジェクト固有の規約を抽出)" })
-todo({ action: "add", text: "ルールファイルの設計 (paths スコープとファイル分割を設計)" })
-todo({ action: "add", text: "ルールファイルの作成・更新" })
-todo({ action: "add", text: "既存ルールとの統合検討 (分割・統合・更新の必要性を検討)" })
-todo({ action: "add", text: "結果の確認 (作成・更新したルールファイルの最終確認)" })
-```
-
-各ステップの完了時に `todo({ action: "toggle", id: <id> })` で完了済みに更新する。
-
 ## 処理フロー
 
 ### Step 1: 分析対象の特定
